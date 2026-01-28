@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<body style="background:black;color:red;font-family:monospace;text-align:center;">
+
+<h1>⚠ ANDROID SYSTEM ALERT ⚠</h1>
+<p>Scanning device...</p>
+
+<div style="border:1px solid red;width:80%;margin:auto;">
+  <div id="bar" style="height:20px;width:0%;background:red;"></div>
+</div>
+
+<p id="status">Initializing...</p>
+<h2 id="timer" style="display:none;"></h2>
+
+<script>
+let bar=document.getElementById("bar"),
+status=document.getElementById("status"),
+timer=document.getElementById("timer"),
+p=0;
+
+let scan=setInterval(()=>{
+ p+=Math.random()*12;
+ bar.style.width=p+"%";
+ if(p>=100){clearInterval(scan);start();}
+},500);
+
+function start(){
+ let t=10;
+ status.innerHTML="❌ 999 VIRUSES FOUND ❌";
+ timer.style.display="block";
+ let c=setInterval(()=>{
+  timer.innerHTML="ALL DATA WILL BE DELETED IN "+t+" SECONDS";
+  if(t<=0){
+   clearInterval(c);
+   document.body.style.background="darkred";
+   alert("SYSTEM FAILURE!\nDATA DELETED!");
+  }
+  t--;
+ },1000);
+}
+</script>
+
+</body>
+</html>
